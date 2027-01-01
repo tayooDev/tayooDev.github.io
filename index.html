@@ -1,0 +1,287 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Issue! - Plugin Usage</title>
+
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            border-bottom: 2px solid #4A90E2;
+            padding-bottom: 10px;
+            color: #222;
+        }
+
+        h2 {
+            color: #4A90E2;
+            margin-top: 30px;
+        }
+
+        h3 {
+            color: #d9534f;
+            margin-top: 25px;
+        }
+
+        code {
+            background-color: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            color: #c7254e;
+            font-weight: bold;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .notice {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #eef5fc;
+            border-left: 4px solid #4A90E2;
+            font-size: 0.95em;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 400px;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f1f5fa;
+            color: #333;
+        }
+
+        tr:hover {
+            background-color: #f9fbfd;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.85em;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Plugin Usage</h1>
+
+    <!-- 유저 상점 -->
+    <section>
+        <h2>1. /ah (유저 상점)</h2>
+
+        <ul>
+            <li><code>/ah</code> : 유저 상점에 들어갈 수 있게 해줍니다.</li>
+            <li><code>/ah helpah</code> : 이 안내 웹 사이트에 들어올 수 있습니다.</li>
+            <li><code>/ah sell &lt;가격&gt;</code> : 플레이어가 주 손에 들고 있는 아이템을 지정한 가격으로 유저 상점에 등록합니다.</li>
+        </ul>
+    </section>
+
+    <!-- 경제 시스템 -->
+    <section>
+        <h2>2. /골드 (경제 시스템)</h2>
+
+        <p>
+            <code>/골드</code> 명령어에는
+            <strong>관리(OP/Admin 전용), 보내기, 영수증</strong> 기능이 있습니다.
+        </p>
+
+        <ul>
+            <li><code>/골드</code> : 본인이 소유 중인 모든 골드를 확인합니다.</li>
+            <li><code>/골드 보내기 &lt;플레이어 이름&gt; &lt;보내고 싶은 돈&gt;</code> : 해당 플레이어에게 골드를 송금합니다.</li>
+            <li><code>/골드 영수증</code> : 자신이 이용한 골드의 거래 내역을 확인합니다. <em>(추후 GUI 형태로 변경 예정)</em></li>
+        </ul>
+
+        <h3>[어드민 전용 명령어]</h3>
+
+        <p>
+            어드민 전용 명령어는 아직 개발 중이며,
+            현재는 <code>/골드 관리</code> 기능을 지원합니다.
+        </p>
+
+        <ul>
+            <li><strong>기본 형태:</strong> <code>/골드 관리 &lt;지급 | 확인 | 회수&gt; &lt;플레이어 이름&gt;</code></li>
+            <li><code>/골드 관리 지급 &lt;플레이어 이름&gt; &lt;골드&gt;</code> : 대상 플레이어에게 골드를 지급합니다.</li>
+            <li><code>/골드 관리 확인 &lt;플레이어 이름&gt;</code> : 대상 플레이어가 소유 중인 골드를 확인합니다.</li>
+            <li><code>/골드 관리 회수 &lt;플레이어 이름&gt; &lt;골드&gt;</code> : 대상 플레이어의 골드를 회수합니다.</li>
+        </ul>
+    </section>
+
+    <!-- 판매 시스템 -->
+    <section>
+        <h2>3. 서버 판매 목록</h2>
+
+        <p>
+            서버에서 제공하는 기본 판매 상품 및 가격입니다.
+            모든 가격은 골드 기준입니다.
+        </p>
+
+        <!-- 음식 -->
+        <h3>3-1. 음식</h3>
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>상품명</th>
+                    <th>Material</th>
+                    <th>가격</th>
+                </tr>
+                <tr>
+                    <td>스테이크</td>
+                    <td><code>COOKED_BEEF</code></td>
+                    <td>100</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 나무 -->
+        <h3>3-2. 나무</h3>
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>상품명</th>
+                    <th>Material</th>
+                    <th>가격</th>
+                </tr>
+                <tr><td>참나무 원목</td><td><code>OAK_LOG</code></td><td>400</td></tr>
+                <tr><td>자작나무 원목</td><td><code>BIRCH_LOG</code></td><td>400</td></tr>
+                <tr><td>가문비나무 원목</td><td><code>SPRUCE_LOG</code></td><td>400</td></tr>
+                <tr><td>벚나무 원목</td><td><code>CHERRY_LOG</code></td><td>400</td></tr>
+                <tr><td>창백한 참나무 원목</td><td><code>PALE_OAK_LOG</code></td><td>2,000</td></tr>
+            </table>
+        </div>
+
+        <!-- 일반 블록 -->
+        <h3>3-3. 일반 블록</h3>
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>상품명</th>
+                    <th>Material</th>
+                    <th>가격</th>
+                </tr>
+                <tr><td>잔디 블록</td><td><code>GRASS_BLOCK</code></td><td>100</td></tr>
+                <tr><td>흙</td><td><code>DIRT</code></td><td>100</td></tr>
+                <tr><td>조약돌</td><td><code>COBBLESTONE</code></td><td>150</td></tr>
+                <tr><td>바다 랜턴</td><td><code>SEA_LANTERN</code></td><td>1,500</td></tr>
+                <tr><td>프리즈머린</td><td><code>PRISMARINE</code></td><td>1,000</td></tr>
+                <tr><td>석영 블록</td><td><code>QUARTZ_BLOCK</code></td><td>500</td></tr>
+                <tr><td>발광석</td><td><code>GLOWSTONE</code></td><td>500</td></tr>
+                <tr><td>벽돌</td><td><code>BRICKS</code></td><td>250</td></tr>
+                <tr><td>석재 벽돌</td><td><code>STONE_BRICKS</code></td><td>250</td></tr>
+            </table>
+        </div>
+
+        <!-- 색상 블록 -->
+        <h3>3-4. 콘크리트</h3>
+        <p>16가지 색상의 콘크리트를 판매합니다.</p>
+        <ul>
+            <li>모든 색상 동일 가격: <strong>300 골드</strong></li>
+        </ul>
+
+        <h3>3-5. 테라코타</h3>
+        <ul>
+            <li>일반 테라코타: <strong>70 골드</strong></li>
+            <li>16가지 색상 테라코타: 각 <strong>70 골드</strong></li>
+        </ul>
+
+        <h3>3-6. 유리</h3>
+        <ul>
+            <li>일반 유리: <strong>70 골드</strong></li>
+            <li>16가지 색상 유리: 각 <strong>70 골드</strong></li>
+        </ul>
+
+        <h3>3-7. 양털</h3>
+        <p>16가지 색상의 양털을 판매합니다.</p>
+        <ul>
+            <li>모든 색상 동일 가격: <strong>70 골드</strong></li>
+        </ul>
+
+        <h3>3-8. 유광 테라코타</h3>
+        <p>16가지 색상의 유광 테라코타를 판매합니다.</p>
+        <ul>
+            <li>모든 색상 동일 가격: <strong>5,000 골드</strong></li>
+        </ul>
+
+        <!-- 광물 및 재료 -->
+        <h3>3-9. 광물 및 재료</h3>
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>상품명</th>
+                    <th>Material</th>
+                    <th>가격</th>
+                </tr>
+                <tr><td>금 주괴</td><td><code>GOLD_INGOT</code></td><td>10,000</td></tr>
+                <tr><td>철 주괴</td><td><code>IRON_INGOT</code></td><td>7,000</td></tr>
+                <tr><td>에메랄드</td><td><code>EMERALD</code></td><td>70,000</td></tr>
+                <tr><td>청금석</td><td><code>LAPIS_LAZULI</code></td><td>20,000</td></tr>
+                <tr><td>부싯돌</td><td><code>FLINT</code></td><td>500</td></tr>
+                <tr><td>네더라이트 주괴</td><td><code>NETHERITE_INGOT</code></td><td>800,000</td></tr>
+                <tr><td>다이아몬드</td><td><code>DIAMOND</code></td><td>100,000</td></tr>
+                <tr><td>석탄</td><td><code>COAL</code></td><td>3,000</td></tr>
+                <tr><td>네더 석영</td><td><code>QUARTZ</code></td><td>10,000</td></tr>
+                <tr><td>레드스톤</td><td><code>REDSTONE</code></td><td>2,500</td></tr>
+                <tr><td>자수정 조각</td><td><code>AMETHYST_SHARD</code></td><td>500</td></tr>
+                <tr><td>엔더 진주</td><td><code>ENDER_PEARL</code></td><td>8,000</td></tr>
+                <tr><td>화약</td><td><code>GUNPOWDER</code></td><td>8,000</td></tr>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- 안내 -->
+    <div class="notice">
+        이 서버의 명령어 및 사용 방법은 본 웹 사이트에 정리되어 있습니다.
+        <br>
+        추후 모든 코드는 tayooDev GitHub에 정리하여 공개할 예정입니다.
+    </div>
+
+    <footer>
+        2027. 01. 01. tayooDev.
+    </footer>
+
+</div>
+
+</body>
+</html>
+```
